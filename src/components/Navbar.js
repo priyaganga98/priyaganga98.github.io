@@ -1,11 +1,21 @@
-import React from 'react';
-// import profilePic from '../assets/profile.jpg'; 
+import React, { useState, useEffect } from 'react';
+import { resumeUrl } from '../data';
 
 function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  // --- Helper Function for Smooth Scrolling ---
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const handleScroll = (e, targetId) => {
-    e.preventDefault(); // Prevents the URL from changing immediately (standard jump)
+    e.preventDefault();
+    setIsOpen(false);
     const element = document.getElementById(targetId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
@@ -13,92 +23,95 @@ function Navbar() {
   };
 
   return (
-    <nav className="navbar fixed-top navbar-expand-lg navbar-light bg-white shadow-sm">
-      <div className="container-fluid px-5">
-        
-        {/* BRAND / LOGO SECTION */}
-        {/* We also add smooth scroll here to go back to top/home */}
-        <a 
-          className="navbar-brand d-flex align-items-center" 
-          href="#about" 
+    <nav className={`navbar fixed-top navbar-expand-lg navbar-light portfolio-navbar ${scrolled ? 'scrolled' : ''}`}>
+      <div className="container-fluid px-3 px-md-5">
+        <a
+          className="navbar-brand d-flex align-items-center"
+          href="#about"
           onClick={(e) => handleScroll(e, 'about')}
           style={{ cursor: 'pointer' }}
         >
-          {/* Profile Image Circle */}
-          <div className="rounded-circle overflow-hidden mr-2" style={{width: '45px', height: '45px'}}>
-            <img 
-              src="./priya.png" 
-              alt="Profile" 
-              style={{width: '100%', height: '100%', objectFit: 'cover'}} 
+          <div className="rounded-circle overflow-hidden mr-2 navbar-brand-avatar">
+            <img
+              src="./priya.png"
+              alt="Priya Prasad"
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
           </div>
-          {/* Name */}
-          <span className="font-weight-bold text-uppercase text-dark" style={{letterSpacing: '1px'}}>
+          <span className="font-weight-bold text-uppercase navbar-brand-name">
             Priya Prasad
           </span>
         </a>
 
-        {/* MOBILE TOGGLE BUTTON */}
-        <button 
-          className="navbar-toggler" 
-          type="button" 
-          data-toggle="collapse" 
-          data-target="#navbarSupportedContent" 
-          aria-controls="navbarSupportedContent" 
-          aria-expanded="false" 
+        <button
+          className="navbar-toggler border-0"
+          type="button"
+          onClick={() => setIsOpen((prev) => !prev)}
+          aria-controls="navbarSupportedContent"
+          aria-expanded={isOpen}
           aria-label="Toggle navigation"
         >
           <span className="navbar-toggler-icon"></span>
         </button>
 
-        {/* NAVIGATION LINKS */}
-        <div className="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul className="navbar-nav ml-auto font-weight-bold">
-            
-            {/* 1. Home Link */}
+        <div className={`collapse navbar-collapse ${isOpen ? 'show' : ''}`} id="navbarSupportedContent">
+          <ul className="navbar-nav ml-auto align-items-lg-center text-center text-lg-left py-2 py-lg-0">
             <li className="nav-item">
-              <a 
-                className="nav-link text-dark text-uppercase px-3" 
+              <a
+                className="nav-link nav-link-modern px-3"
                 href="#about"
                 onClick={(e) => handleScroll(e, 'about')}
               >
                 Home
               </a>
             </li>
-
-            {/* 2. Experience Link (Make sure your section has id="experience") */}
             <li className="nav-item">
-              <a 
-                className="nav-link text-dark text-uppercase px-3" 
+              <a
+                className="nav-link nav-link-modern px-3"
                 href="#experience"
                 onClick={(e) => handleScroll(e, 'experience')}
               >
                 Experience
               </a>
             </li>
-
-            {/* 3. Projects Link (If you have one, typically crucial for portfolios) */}
             <li className="nav-item">
-              <a 
-                className="nav-link text-dark text-uppercase px-3" 
+              <a
+                className="nav-link nav-link-modern px-3"
                 href="#skills"
                 onClick={(e) => handleScroll(e, 'skills')}
               >
                 Skills
               </a>
             </li>
-
-            {/* 4. Contact Link */}
             <li className="nav-item">
-              <a 
-                className="nav-link text-dark text-uppercase px-3" 
+              <a
+                className="nav-link nav-link-modern px-3"
+                href="#projects"
+                onClick={(e) => handleScroll(e, 'projects')}
+              >
+                Projects
+              </a>
+            </li>
+            <li className="nav-item">
+              <a
+                className="nav-link nav-link-modern px-3"
                 href="#contact"
                 onClick={(e) => handleScroll(e, 'contact')}
               >
                 Contact
               </a>
             </li>
-
+            <li className="nav-item ml-lg-3">
+              <a
+                className="nav-resume-btn"
+                href={resumeUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <i className="fas fa-file-alt"></i>
+                <span>Resume</span>
+              </a>
+            </li>
           </ul>
         </div>
       </div>

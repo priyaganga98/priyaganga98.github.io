@@ -1,6 +1,8 @@
 import React from "react";
 import '../About.css';
 import aboutBg from "../About.png";
+import { resumeUrl } from "../data";
+
 function About() {
   const sectionStyle = {
     backgroundImage: `url(${aboutBg})`,
@@ -12,7 +14,7 @@ function About() {
   };
 
   const handleScroll = (e, targetId) => {
-    e.preventDefault(); // Prevents the URL from changing immediately (standard jump)
+    e.preventDefault();
     const element = document.getElementById(targetId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
@@ -21,47 +23,103 @@ function About() {
 
   return (
     <section id="about" className="hero-section position-relative overflow-hidden" style={sectionStyle}>
+      <div className="hero-overlay"></div>
 
-      {/* 1. SOCIAL SIDEBAR (Fixed Left) */}
-      <div className="d-none d-lg-flex flex-column position-absolute social-sidebar">        
-        <a href="https://www.linkedin.com/in/priya-prasad-96a73b184/" target="_blank" rel="noreferrer" className="social-icon">
-          <i className="fab fa-linkedin fa-2x"></i>
+      {/* Social Sidebar (Desktop) */}
+      <div className="d-none d-lg-flex flex-column position-absolute social-sidebar">
+        <a
+          href="https://www.linkedin.com/in/priya-prasad-96a73b184/"
+          target="_blank"
+          rel="noreferrer"
+          className="social-icon"
+          aria-label="LinkedIn"
+          title="LinkedIn"
+        >
+          <i className="fab fa-linkedin-in"></i>
         </a>
-        <a href="https://github.com/priyaganga98" target="_blank" rel="noreferrer" className="social-icon">
-          <i className="fab fa-github fa-2x"></i>
+        <a
+          href="https://github.com/priyaganga98"
+          target="_blank"
+          rel="noreferrer"
+          className="social-icon"
+          aria-label="GitHub"
+          title="GitHub"
+        >
+          <i className="fab fa-github"></i>
         </a>
-        <a href="https://drive.google.com/file/d/1XX9qmjikSMMMHe7vzVdbXmG50maTWZ3n/view?usp=sharing" target="_blank" rel="noreferrer" className="social-icon">
-          <i className="fas fa-file-alt fa-2x"></i> {/* Resume Icon */}
+        <a
+          href={resumeUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="social-icon"
+          aria-label="Resume"
+          title="Resume"
+        >
+          <i className="fas fa-file-alt"></i>
         </a>
       </div>
 
-      {/* 2. MAIN CENTERED CONTENT */}
-      <div className="container h-100 d-flex flex-column justify-content-center align-items-center text-center" style={{ minHeight: '100vh' }}>
+      {/* Main Centered Content */}
+      <div className="container hero-content d-flex flex-column justify-content-center align-items-center text-center" style={{ minHeight: '100vh' }}>
+        <div className="hero-eyebrow mb-4">
+          <span className="hero-status-dot"></span>
+          <span>Java Backend Developer · Spring Boot · REST APIs</span>
+        </div>
 
-        {/* Big Headline */}
-        <h1 className="display-3 font-weight-bold text-uppercase mb-4" style={{ letterSpacing: '3px' }}>
-          Hey, I'm Priya Prasad
+        <h1 className="hero-title mb-4">
+          Hey, I'm <span className="hero-title-accent">Priya Prasad</span>
         </h1>
 
-        {/* Subtitle / Bio */}
-        <p className="bold-text lead mb-5" style={{ maxWidth: '800px', fontSize: '1.2rem', lineHeight: '1.8' }}>
-          Senior Application Developer with over 5 years of experience in Java development, RESTful API design, UI development, and test automation.
-          Currently engineering AI agents and enterprise workflows while ensuring software quality through Playwright automation.
+        <p className="hero-subtitle mb-5">
+          Backend-focused Software Engineer with <strong>6 years of experience</strong> designing
+          enterprise REST APIs in <strong>Java, Spring Boot, and Jersey</strong> — alongside{' '}
+          <strong>Playwright</strong> automation, <strong>Oracle VBCS</strong> UIs, and{' '}
+          <strong>AI-agent workflows</strong>.
         </p>
-        {/* Purple CTA Button */}
-        <a
-          href="#projects"
-          className="btn btn-custom-yellow px-5 py-3 font-weight-bold text-uppercase shadow-lg" onClick={(e) => handleScroll(e, 'projects')}>
-          Projects
-        </a>
 
+        {/* Action Buttons */}
+        <div className="hero-cta-group">
+          <a
+            href="#projects"
+            className="btn-hero-primary"
+            onClick={(e) => handleScroll(e, 'projects')}
+          >
+            <span>Explore Projects</span>
+            <i className="fas fa-arrow-right"></i>
+          </a>
+          <a
+            href="#contact"
+            className="btn-hero-secondary"
+            onClick={(e) => handleScroll(e, 'contact')}
+          >
+            <i className="bi bi-envelope"></i>
+            <span>Get in Touch</span>
+          </a>
+        </div>
+
+        {/* Mobile / Tablet Social Links */}
+        <div className="d-flex d-lg-none justify-content-center align-items-center mobile-social-links mt-4 pt-2">
+          <a href="https://www.linkedin.com/in/priya-prasad-96a73b184/" target="_blank" rel="noreferrer" className="mobile-social-btn" aria-label="LinkedIn">
+            <i className="fab fa-linkedin-in fa-lg"></i>
+          </a>
+          <a href="https://github.com/priyaganga98" target="_blank" rel="noreferrer" className="mobile-social-btn" aria-label="GitHub">
+            <i className="fab fa-github fa-lg"></i>
+          </a>
+          <a href={resumeUrl} target="_blank" rel="noreferrer" className="mobile-social-btn" aria-label="Resume">
+            <i className="fas fa-file-alt fa-lg"></i>
+          </a>
+        </div>
       </div>
 
-      {/* 3. MOUSE SCROLL INDICATOR (Bottom Center) */}
-      <div className="mouse-container">
+      {/* Scroll Indicator */}
+      <a
+        href="#experience"
+        onClick={(e) => handleScroll(e, 'experience')}
+        className="mouse-container"
+        aria-label="Scroll to experience"
+      >
         <div className="mouse"></div>
-      </div>
-
+      </a>
     </section>
   );
 }
